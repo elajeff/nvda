@@ -79,6 +79,11 @@ struct NotificationEventRecord_t {
 		} else {
 			key.push_back(0);
 		}
+		if(notificationProcessing == NotificationProcessing_All || notificationProcessing == NotificationProcessing_ImportantAll) {
+			// Every one of these must be reported, so make the key unique.
+			static int uniqueID = 0;
+			key.push_back(++uniqueID);
+		}
 		return key;
 	}
 };
