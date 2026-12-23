@@ -44,7 +44,7 @@ HRESULT RateLimitedEventHandler::queueEvent(EventRecordArgTypes&&... args) {
 		auto existingKeyIter = m_eventRecordsByKey.find(coalescingKey);
 		if(existingKeyIter != m_eventRecordsByKey.end()) {
 			LOG_DEBUG(L"RateLimitedUIAEventHandler::queueEvent: found existing event with same key");
-			auto& [existingRecordVarIter,existingCoalesceCount] = existingKeyIter->second;
+			auto [existingRecordVarIter,existingCoalesceCount] = existingKeyIter->second;
 			LOG_DEBUG(L"RateLimitedUIAEventHandler::queueEvent: updating key and count to "<<(existingCoalesceCount+1));
 			existingKeyIter->second = {recordVarIter, existingCoalesceCount + 1};
 			LOG_DEBUG(L"RateLimitedUIAEventHandler::queueEvent: erasing old item");
